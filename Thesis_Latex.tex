@@ -566,16 +566,16 @@
 	\end{figure}
 	
 	\section{Coalitional Formation Framework}
-	
+
 	Once a Coalition Hunt action is chosen, the initiator goes through the negotiation process that will determine if the predators close to it can actually come to an agreement, forming a temporary coalition to hunt the targeted prey as a group.
 	
 	\subsection{Iterative Bargaining Protocol}
 	
-	The actual formation of that coalition is resolved through an Iterative Bargaining Protocol. The initiator begins with all nearby predators in the same hex as its pool of potential partners and proposes a coalition $C$ consisting of itself and this entire pool. For this proposed coalition, the group capture probability $P_{capture,C}$ is recomputed (Eq.~\ref{eq:p_capture}), along with the reward share owned to each potential partner$j$ according to the active distribution tactic (Section 3.4.2). This proposal is then evaluated independently by every predator, each of whom checks it against the two acceptance criteria established in Section 3.4.3: the bargaining check, verifying that the offered share meets or exceeds their effective demand factor (Eq.~\ref{eq:bargaining_check}), and the utility check, verifying that their expected utility under the coalition is at least as great as what they would expect from hunting solo (Eq.~\ref{eq:utility_check}). A partner must satisfy both conditions to accept the proposal. \\
+	The actual formation of that coalition is resolved through an Iterative Bargaining Protocol. The initiator begins with all nearby predators in the same hex as its pool of potential partners and proposes a coalition $C$ consisting of itself and this entire pool. For this proposed coalition, the group capture probability $P_{capture,C}$ is recomputed (Eq.~\ref{eq:p_capture}), along with the reward share owned to each potential partner $j$ according to the active distribution tactic, as presented later in Section 3.4.2. This proposal is then evaluated independently by every predator, verifying that it meets their proposal acceptance criteria, as described in Section 3.4.3. Specifically, that the offered reward share meets or exceeds their effective demand factor (Eq.~\ref{eq:bargaining_check}) as denoted by the bargaining check, and the utility check verifying that their expected utility under the coalition is at least as great as what they would expect from hunting solo (Eq.~\ref{eq:utility_check}). A partner must satisfy both conditions to accept the proposal. \\
 	
-	If every member of the proposed pool accepts, the coalition is immediately finalized as stable and the protocol terminates. However, even if a single predator rejects the proposal, the entire round is considered a failure rather than a partial success. The initiator does not negotiate individually with the remaining accepters. Instead, it removes the rejecting predators from its pool of potential partners and proposes a new, smaller coalition $C'$ to the reduced set, recomputing the group capture probability and reward shares to reflect this new composition. This shrinking continues iteratively, giving every remaining partner a fresh opportunity to accept or reject the recalculated terms, until either a fully accepting subset is found or the pool of potential partners is exhausted entirely. \\
+	If every member of the proposed pool accepts, the coalition is immediately finalized as stable and the protocol terminates. However, even if a single predator rejects the proposal, the entire round is considered a failure rather than a partial success. The initiator does not negotiate individually with the remaining accepters. Instead, it removes the rejecting predators from its pool of potential partners and proposes a new, smaller coalition $C'$ to the reduced set, recomputing the group capture probability and reward shares to reflect this new composition. This shrinking continues iteratively, giving every remaining partner a fresh opportunity to accept or reject the recalculated terms, until either a fully accepting subset is found or the pool of potential partners is exhausted. \\
 	
-	If the latter happens, the initiator abandons the coalition attempt altogether and falls back to hunting solo, updating its own decision state with a recalculated solo capture probability and a full reward share of $x_i = 1.0$. This outcome mirrors the notion of involuntary unemployment in coalitional bargaining theory:. The initiator is not prevented from hunting, but is denied the cooperative gains that a successful coalition would have offered. Furthermore, once a stable coalition $C'$ is reached, every one of its members has their decision state updated to reflect a Coalition Hunt action, tagged with their finalized reward share and the group's capture probability, and is marked as having acted for this time-step to prevent it from being reconsidered by any other initiator's negotiation in the same round. \\ 
+	If the latter happens, the initiator abandons the coalition attempt altogether and falls back to hunting solo, updating its own decision state with a recalculated solo capture probability and a full reward share of $x_i = 1.0$. This outcome is analogous to the notion of involuntary unemployment in coalitional bargaining theory \cite{Okada2011}, where a willing agent is excluded from the coalition in equilibrium. The initiator is not prevented from hunting, but is denied the cooperative gains that a successful coalition would have offered. Furthermore, once a stable coalition $C'$ is reached, every one of its members has their decision state updated to reflect a Coalition Hunt action, tagged with their finalized reward share and the group's capture probability, and is marked as having acted for this time-step to prevent it from being reconsidered by any other initiator's negotiation in the same round. \\ 
 	
 	\begin{algorithm}[H]
 		\caption{Iterative Coalition Bargaining Protocol}
@@ -585,7 +585,7 @@
 		\SetKwInput{KwOut}{Output}
 		
 		\KwIn{Initiator agent $i$, Target prey $y$}
-		\KwOut{Updated decision states and reward shares for all active predators}
+		\KwOut{Updated decision states and reward shares $x_j$ for all active predators $j$}
 		
 		\BlankLine
 		
@@ -593,8 +593,8 @@
 		
 		\While{true}{
 			set coalition C = [initiator, current partners]\;
-			compute group $P_{capture,C}$ for target prey $y$\;
-			compute and set reward shares to each coalition predator\;
+			compute group probability $P_{capture,C}$ for target prey $y$\;
+			compute and set reward shares $x_j$ to each coalition predator $j$\;
 			
 			\For{each partner in current partners}{
 				get partner's coalition checks\;
@@ -606,7 +606,7 @@
 			
 			\If{no partners accepted}{
 				assign "Solo Hunt" to initiator action state\;
-				update initiator decision state with new solo $P_{capture, i}$ and reward share = 1.0\;
+				update initiator decision state with new solo probability $P_{capture, i}$ and reward share $x_i$ = 1.0\;
 				\Return\;
 			}
 			\Else{
@@ -614,11 +614,11 @@
 			}
 		}
 		set stable coalition C' = [initiator, current partners]\;
-		\For{each predator in stable coalition C'}{
+		\For{each predator $j'$ in stable coalition C'}{
 			assign "Coalition Hunt" to predator's action state\;
-			assign calculated reward share and group $P_{capture,C'}$  to predator\;
+			assign calculated reward share $x_{j'}$ and group probability $P_{capture,C'}$  to predator $j'$\;
 			mark predator as acted\;
-			update predator's decision state;
+			update predator's  decision state;
 		}
 	\end{algorithm}
 	
