@@ -200,7 +200,7 @@
 
 	The choice of an ABM originates from the research question. Which tactic performs best depends on the composition of the population, the spatial arrangement of predators and prey, the random order of decisions and the outcomes of probabilistic hunts, all interacting over hundreds of steps. For heterogeneous rational agents moving in space, this is not tractable analytically, so we study it by simulation. We run the same environment under each tactic and compare the results statistically. Because simulation outcomes depend on random events, comparisons are only meaningful if the conditions are controlled. We therefore fix the random seed of each episode, so that every tactic faces identical initial positions, prey assignments and random movement, and any difference in outcome is attributable to the tactic (Section 4.1). \\ 
 
-    In a multiagent system, what you reward and agent defines what it optimises, so reward design is essential when deciding whether individually rational behaviour is also good for the system as a whole. Agogino and Tumer \cite{Agogino2008} describe two properties of a good agent reward. \textit{Factoredness} measures how well an agent's reward is aligned with the global objective: an action that improves the agent's own reward should also improve the system's performance. Then, \textit{Learnability} measures how clearly an agent's reward reflects the effect of its own actions, compared with noise from the actions of others and from chance. A reward that is mostly noise gives agents little signal about what to do. Although their analysis is aimed at learning agents, the two properties are useful design criteria for any reward structure, and we use them in this sense to justify how prey rewards are scaled in Section 3.2.1. \\
+    In a multiagent system, what you reward and agent defines what it optimises, so reward design is essential when deciding whether individually rational behaviour is also good for the system as a whole. Agogino and Tumer \cite{Agogino2008} describe two properties of a good agent reward. \textit{Factoredness} \cite{Agogino2008} measures how well an agent's reward is aligned with the global objective: an action that improves the agent's own reward should also improve the system's performance. Then, \textit{Learnability} \cite{Agogino2008} measures how clearly an agent's reward reflects the effect of its own actions, compared with noise from the actions of others and from chance. A reward that is mostly noise gives agents little signal about what to do. Although their analysis is aimed at learning agents, the two properties are useful design criteria for any reward structure, and we use them in this sense to justify how prey rewards are scaled in Section 3.2.1. \\
 	
 	Realistically, an agent-based model's performance can be limited by resources. Hunting and moving cost energy to agents and they cannot do more than their resources, or their abilities, allow. In order to simulate this, the focus point of Alternating-time temporal logic (ATL) \cite{Nguyen2023} was introduced, binding the actions of our agents to an energy reserve system, as well as bounding our agents' collective ability parameters, to a constant $K$ as described in Section 3.3.1, which prevents 'super predators' from forming, making cooperation necessary for hardest prey.
 
@@ -652,9 +652,9 @@
 	\end{cases}
 	\] 
 	
-	\subsection{Proposal Acceptance Criteria (EDF)}
+	\subsection{Proposal Acceptance Criteria}
 	
-	In order to understand how predators evaluate a coalition proposal, first we need to introduce the Effective Demand Factor $D_{eff,i}$. It models roughly how a predator's internal state dynamically changes the values of accepted rewards \cite{Keramati2014}. Predators are not just utility-maximizing immortal agents, but life-like entities that need constant resources (food stockpile) to be operational. Thus, $D_{eff,i}$ is the current, non-negotiable, threshold percentage of the reward that the predator must be offered to participate in this coalition hunt. It is driven by the predator's baseline demand, amplified by a factor relative to his remaining food stockpile and hunting cost. It represents his actual desperation for gain relative to the imminent hunting action and his current food stockpile: \\
+	In order to understand how predators evaluate a coalition proposal, first we need to introduce the Effective Demand Factor $D_{eff,i}$. Is is the current, non-negotiable, threshold percentage of the reward that the predator must be offered to participate in this coalition hunt. It is driven by the predator's baseline demand, amplified by a factor relative to its remaining food stockpile and hunting cost. It represents his actual desperation for gain relative to the imminent hunting action and his current food stockpile: \\
 	
 	\begin{equation} \label{eq:effective_demand_factor}
 		D_{eff,i}(F_{i}) = D_{base,i} \cdot [1 + e^{-F_{i} / C_{hunt,i}}] \\
@@ -662,25 +662,30 @@
 	
 	\vspace{1em}
 	
-	Each potential partner $j$ in a coalition negotiation goes through two distinct evaluations: the Bargaining and Utility checks respectively. The bargaining check refers to whether the proposed share for that partner is greater than its effective demand factor, translating to "does this hunt exceeds my dynamic expectations of what I think I deserve?" and the utility check refers to whether the expected utility for this coalition hunt with this proposed share is greater than the supposed expected utility if that predator was hunting solo, translating to "Is this coalition hunt more beneficial for me than hunting solo?" Both of these evaluations have to pass for the potential partner $j$ to be a part of this coalition. For computation reasons, once it fails the bargaining check, the predator never passes through the utility check: \\
+	It models roughly how a predator's internal state dynamically changes the values of accepted rewards \cite{Keramati2014}. Predators are not just utility-maximizing immortal agents, but life-like entities that need constant resources (food stockpile) to be operational. Moving forward, each potential partner $j$ in a coalition negotiation goes through two distinct evaluations: the Bargaining and Utility checks respectively. The bargaining check refers to whether the proposed share for that partner is greater than its effective demand factor, translating to "does this hunt exceeds my dynamic expectations of what I think I deserve?":
 	
 	\begin{equation}\label{eq:bargaining_check}
 		x_{prop,j} \geq D_{eff,j}
 	\end{equation}
 	
 	\vspace{1em}
+
+	The utility check refers to whether the expected utility for this coalition hunt with this proposed share is greater than the supposed expected utility if that predator was hunting solo, translating to "Is this coalition hunt more beneficial for me than hunting solo?": 
 	
 	\begin{equation} \label{eq:utility_check}
 		E[U_{group}] \geq E[U_{solo}]
 	\end{equation}
 	
-	 where,
+	where,
 	
 	\[ E[U_{group}] = P_{capture, group} \cdot (x_{prop,j} \cdot R_{a}) - C_{hunt,j} \]
 	
 	\[ E[U_{solo}] = P_{capture, solo} \cdot R_{a} - C_{hunt,j} \]
 	
 	\vspace{1em}
+
+	Both of these evaluations have to pass for the potential partner $j$ to be a part of this coalition. For computation reasons, once it fails the bargaining check, the predator never passes through the utility check. Since the predators does not gets the percentage that it intrincically deserves, it automatically condemns the coalition bargain. \\
+
 	
 	\chapter{Experiments and Results}
 	\label{ch:simulations}
