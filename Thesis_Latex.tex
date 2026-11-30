@@ -495,7 +495,7 @@
 	
 	\textbf{Resting and Moving} \\
 
-	Resting is a reset action that has $E[U_{solo}] = 0$. Predators that have no viable options simply stay idle and wait for more favorable conditions. Movement is available only in the neighboring hexes of the predators. Since it is penalizing to their food stockpile with a global metabolic cost of $C_move = 5$, the expected utility of movement is always negative, resulting in constant idleness. So, there was a need for a utility calculation function that drives predators to exploration if prey was not nearby. \\
+	Resting is a reset action that has $E[U_{solo}] = 0$. Predators that have no viable options simply stay idle and wait for more favorable conditions. Movement is available only in the neighboring hexes of the predators. Since it is penalizing to their food stockpile with a global metabolic cost of $C_{move} = 5$, the expected utility of movement is always negative, resulting in constant idleness. So, there was a need for a utility calculation function that drives predators to exploration if prey was not nearby. \\
 	
 	For these reasons, we come up with a discounted, forward-looking expected utility function for movement. The predator evaluates each candidate neighboring hex not by its immediate payoff, but by the best discounted opportunity it opens up, that is the highest expected utility obtainable from any prey in the environment, weighted by how many further movement steps would be required to reach it. A prey in a distance of $d$ hexes away contributes a discounted reward of $γ^d*U_{solo}$, offset by the discounted cumulative cost of the $d$ steps needed to reach its coordinates. This allows a neighboring hex that moves the predator closer to a distant but valuable prey target to score some positive net utility, even though no capture is possible in this turn. This works as long as the discounted future reward outweighs the discounted cost of the journey. \\
 	
@@ -533,9 +533,9 @@
 				\eIf{$d = 0$}{
 					set discounted value $V(h' \mid prey)$ = $E[U_{solo,\tau}]$\;
 				}{
-					compute discounted reward = $\gamma^{d} \cdot E[U_{solo,\tau}]$\;
-					compute discounted cumulative cost = $C_{move} \cdot \dfrac{1-\gamma^{d}}{1-\gamma}$\;
-					set $V(h' \mid prey)$ = discounted reward $-$ discounted cumulative cost\;
+					compute discounted reward $R_{discount}$ = $\gamma^{d} \cdot E[U_{solo,\tau}]$\;
+					compute discounted cumulative cost $C_{discount}$ = $C_{move} \cdot \dfrac{1-\gamma^{d}}{1-\gamma}$\;
+					set $V(h' \mid prey)$ = $R_{discount}$ $-$ $C_{discount}$\;
 				}
 				
 				\If{$V(h' \mid prey) > V^{*}$}{
