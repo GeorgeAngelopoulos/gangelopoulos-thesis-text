@@ -85,7 +85,7 @@
 	
 	Cooperative Game theory and multiagent systems have long focused on how autonomous individuals can form stable coalitions to achieve shared goals. However, an unresolved question arises as to what principles determine the effectiveness of reward sharing mechanisms in agent social welfare. This thesis investigates utility distribution tactics in ecology-inspired multiagent systems. Specifically, we examine how different distribution strategies maximize social welfare and promote cooperation while preserving agent rationality in realistic, dynamic scenarios such as a predators-prey hunting simulation. \\   
 	
-	This thesis consists of two distinct parts. In the first part, we develop a novel simulated environment that focuses on mimicking a natural, realistic ecology where rational "predator" agents interact and hunt passive "prey" agents on a spatial hexagonal grid area. We then systematically compare the overall performance of predators across an extensive array of simulated episodes, altering the underlying reward distribution tactic in each scenario to observe its impact on agent cooperation and overall social welfare. This comparative analysis provides key academic insights into which distributive principles most effectively maximize cooperation and prevent coordination deadlocks in heterogeneous agent populations. \\
+	This thesis consists of two distinct parts. In the first part, we develop a novel simulated environment that focuses on mimicking a natural, realistic ecology where rational ``predator" agents interact and hunt passive ``prey" agents on a spatial hexagonal grid area. We then systematically compare the overall performance of predators across an extensive array of simulated episodes, altering the underlying reward distribution tactic in each scenario to observe its impact on agent cooperation and overall social welfare. This comparative analysis provides key academic insights into which distributive principles most effectively maximize cooperation and prevent coordination deadlocks in heterogeneous agent populations. \\
 	
 	In the second part, we have designed and implemented a serious game application that uses a slightly altered version of our simulated environment. Through the player's actions, it acts as a visual and entertaining introduction to foundational concepts of multiagent environments, utility-based rationality and the logic behind coalition bargaining. \\
 	
@@ -206,7 +206,7 @@
 
 	\chapter{Simulation Environment}
 	\label{ch:approach}
-	In this chapter, we present the complete design of our simulation environment. We first introduce the topology of our agents' interactions, followed by the overview of our passive "Prey" agents. Then, we define thoroughly our rational "Predator" agents, focusing on how their expected utility computation drives their decision-making and action execution. Finally, we lay the foundation for the Predators' coalition formation rationale that take place during cooperative hunts.   
+	In this chapter, we present the complete design of our simulation environment. We first introduce the topology of our agents' interactions, followed by the overview of our passive ``Prey" agents. Then, we define thoroughly our rational ``Predator" agents, focusing on how their expected utility computation drives their decision-making and action execution. Finally, we lay the foundation for the Predators' coalition formation rationale that take place during cooperative hunts.   
 	
 	\section{Hexagonal Spatial Topology}
 	
@@ -237,14 +237,14 @@
 	
 	\[{Prey}_a = \langle Type_a, P_{solo,a}, R_{a}, β_{α} \rangle\] \\
 
-	Our design of prey agents takes inspiration from the "Stag Hunt" dilemma \cite{Peysakhovich2017} and how their unique types affect a predator's ability to either cooperate with others or hunt selfishly. We also expand our prey diversity slightly to include more ways for high-risk, high-gain situations. \\
+	Our design of prey agents takes inspiration from the ``Stag Hunt" dilemma \cite{Peysakhovich2017} and how their unique types affect a predator's ability to either cooperate with others or hunt selfishly. We also expand our prey diversity slightly to include more ways for high-risk, high-gain situations. \\
 	
 	\begin{itemize}
-		\item The "Hare" represents the smallest and safest hunting option with high success chance and low reward, with a baseline synergy factor.
+		\item The ``Hare" represents the smallest and safest hunting option with high success chance and low reward, with a baseline synergy factor.
 		
-		\item The "Stag" represents the medium hunting option, with moderate success chance and reward and an increased synergy factor.
+		\item The ``Stag" represents the medium hunting option, with moderate success chance and reward and an increased synergy factor.
 		
-		\item The "Mammoth" represents the largest and most difficult hunting option with the lowest success chance and highest reward possible, with the largest synergy factor available. \\
+		\item The ``Mammoth" represents the largest and most difficult hunting option with the lowest success chance and highest reward possible, with the largest synergy factor available. \\
 	\end{itemize}
 	
 	\begin{table}[H]
@@ -253,9 +253,9 @@
 			\hline
 			$Type_{a}$ & $P_{solo,a}$ & $R_{a}$ & $β_{α}$ \\
 			\hline
-			"Hare" & 0.7 & 20 & $β$\\
-			"Stag" & 0.4 & 55 & $1.5β$\\
-			"Mammoth" & 0.1 & 160 & $2.5β$ \\
+			``Hare" & 0.7 & 20 & $β$\\
+			``Stag" & 0.4 & 55 & $1.5β$\\
+			``Mammoth" & 0.1 & 160 & $2.5β$ \\
 			\hline
 		\end{tabular}
 		\caption{Prey Agent Types and Parameters}
@@ -271,7 +271,7 @@
 	
 	\[ R_{prey} = (1 + D_{f,prey}) \cdot R_{Hare} \] \\
 	
-	This formulation ensures that more difficult prey types yield proportionally higher rewards. In terms of multiagent reward design, this scaling maintains a high signal-to-noise ratio for difficult hunts, also known as Learnability. \cite{Agogino2008} Since capturing a Mammoth is a low probability event ($P_{solo} = 0.1$), the reward magnitude must be high enough for the "signal" of success to be noticeable against the frequent "noise" of failed attempts. \\
+	This formulation ensures that more difficult prey types yield proportionally higher rewards. In terms of multiagent reward design, this scaling maintains a high signal-to-noise ratio for difficult hunts, also known as Learnability. \cite{Agogino2008} Since capturing a Mammoth is a low probability event ($P_{solo} = 0.1$), the reward magnitude must be high enough for the ``signal" of success to be noticeable against the frequent ``noise" of failed attempts. \\
 	
 	\textbf{Risk-Adjusted Payoff (RAP):} Rewards are set to maintain an increasing risk-adjusted payoff, ensuring rational predators always prefer larger prey if the risk is managed. Assuming a fixed hunting cost of $C_{hunt} = 5$: \\
 	
@@ -279,19 +279,19 @@
 	\[ R_{Stag} = 55,  RAP = 0.4 \cdot 55 - 5 = 17  \\ \]	
 	\[ R_{Mammoth} = 160,  RAP = 0.1 \cdot 160 - 5 = 11 \] \\
 	
-	This structure ensures the system's Factoredness \cite{Agogino2008}, meaning each predator's local reward is aligned with the global system objective, in this case being the maximum utility gained solo or under cooperation. It is important to note that the Stag offers the highest solo RAP, creating a rational trade off between the "Hare" (safest option) and the highest solo return of the "Mammoth" (riskiest option). \\
+	This structure ensures the system's Factoredness \cite{Agogino2008}, meaning each predator's local reward is aligned with the global system objective, in this case being the maximum utility gained solo or under cooperation. It is important to note that the Stag offers the highest solo RAP, creating a rational trade off between the ``Hare" (safest option) and the highest solo return of the ``Mammoth" (riskiest option). \\
 	
-	As identified in multiagent coordination research, this prevents "anti-factored" behavior where predators might otherwise fail to coordinate on better outcomes for the group because  local incentives are not properly calibrated. Hunting the "Mammoth" solo is highly discouraged to maintain the necessity of cooperation. \\
+	As identified in multiagent coordination research, this prevents ``anti-factored" behavior where predators might otherwise fail to coordinate on better outcomes for the group because  local incentives are not properly calibrated. Hunting the ``Mammoth" solo is highly discouraged to maintain the necessity of cooperation. \\
 	
 	\textbf{Synergy Factor $β_{α}$} \\
 	
-	It activates when predators hunt in a coalition, mimicking the natural cooperative synergy of animal groups. Without a synergy multiplier, predators fall into a Coordination Deadlock.\footnote{ state where agents, following their own utility-maximizing logic, fail to reach a cooperative outcome that would be better for everyone.} Resolving this problem requires a non-linear connection between the effectiveness of predators and their numbers.\cite{TeixeiraAlves2017} \\
+	It activates when predators hunt in a coalition, mimicking the natural cooperative synergy of animal groups. Without a synergy multiplier, predators fall into a Coordination Deadlock.\footnote{ A Coordination Deadlock is a state where agents, following their own utility-maximizing rationale, fail to reach a cooperative outcome that would be better for everyone.} Resolving this problem requires a non-linear connection between the effectiveness of predators and their numbers.\cite{TeixeiraAlves2017} \\
 	
 	In our simple predator-prey model, we define the global synergy factor $β$ as the cooperative bonus that amplifies the chances of capturing a prey by a coalition. Naturally, because the necessity of cooperation is prey-dependent—being negligible for small prey but mandatory for larger targets—we assign these unique $β_{a}$ values to different prey types to reflect the varying cooperation requirements of the environment.
 	
 	\subsection{Prey Action Cycle}
 	
-	Prey agents do not interact or communicate with each other. However, they move freely in the hexagonal grid. After the predator execution stage is over, every prey agent checks if it has been the target of a hunt, regardless of the outcome or if a steady interval of step iterations have passed. The current tested frequency is 10 steps. If any of the latter proves true, then the prey finds the closest neighboring hex coordinates and moves at one randomly.
+	Prey agents do not interact or communicate with each other. However, they move freely in the hexagonal grid. After the predator execution stage is over, every prey agent checks if it has been the target of a hunt regardless of the hunt's success or if a steady interval of step iterations have passed. \footnote{The interval used in our implementation is 10 steps.} If any of the latter proves true, then the prey finds the closest neighboring hex coordinates and moves at one randomly.
 	
 	\begin{figure}[H]
 		\centering
@@ -302,11 +302,11 @@
 	  
 	\section{Predator Agents}
 	
-	Predator agents are the active operators in this simulation. They move and hunt prey solo or in groups. They achieve the latter through negotiation with other predators in iterative bargaining rounds of temporary coalition formations. \\
+	Predator agents are the active operators in this simulation. They move and hunt prey solo or in groups. They achieve the latter through negotiation with other predators in iterative bargaining rounds to form non-permanent coalitions for the specific hunt. \\
 	
 	\textbf{Reward Function} \\
 	
-	Every predator $i$ operates as a rational, utility maximizer within a Probabilistic Resource-Bounded Alternating-time Temporal Logic (pRB-ATL) framework \cite{Nguyen2023}. At any discrete time step, a predator evaluating a hunting action targeting local prey $a$ calculates its expected net capture reward $\mathbb{E}[R_i(a)]$ defined as: \\
+	Every predator $i$ operates as a rational utility maximizer within a Probabilistic Resource-Bounded Alternating-time Temporal Logic (pRB-ATL) framework \cite{Nguyen2023}. At any discrete time step, a predator evaluating a hunting action targeting local prey $a$ calculates its expected net capture reward $\mathbb{E}[R_i(a)]$ defined as: \\
 	
 	\begin{equation} \label{eq:exp_hunt_utility}
 		\mathbb{E}[R_i(a)] = P_{capture,i}(a) \cdot \left( x_i \cdot R_a \right) - C_{\text{hunt},i} \\
@@ -317,7 +317,7 @@
 		\item $R_a$ represents the total reward gain from the target prey type $a \in \{\text{Hare}, \text{Stag}, \text{Mammoth}\}$.
 		\item $P_{capture,i}(a) \in [0, 1]$ is the capture success probability (detailed in Section 3.3.3)
 		\item $C_{\text{hunt},i}$ is the energy cost required during hunt execution, incurred regardless of whether the hunt succeeds or fails.
-		\item $x_i \in (0, 1]$ denotes predator $i$'s proportional share of the captured reward, whether if he hunts solo or in a coalition $C$ of predators:
+		\item $x_i \in (0, 1]$ denotes predator $i$'s proportional share of the captured reward, whether if it hunts solo or in a coalition $C$ of predators:
 		\begin{equation} \label{eq:proposed_share}
 			x_i = \begin{cases} 
 				1.0 & \text{if } |C| = 1 \text{ (Solo Hunt)} \\[4pt]
@@ -326,25 +326,25 @@
 		\end{equation}
 	\end{itemize}
 	
-	In a coalition hunt ($|C| > 1$), the share $x_{prop, i}$ is not a fixed global constant. However, it is dynamically proposed by the coalition initiator based on the active reward distribution tactic (detailed in Section 3.4.2). \\
+	In a coalition hunt ($|C| > 1$), the share $x_{prop, i}$ is not a fixed global constant. However, it is dynamically proposed by the \textit{coalition initiator} based on the active reward distribution tactic (detailed in Section 3.4.2). \\
 	
 	Having established the unified reward metric, in this section we also present our predator types with their respected parameters and lay the groundwork for our predators' decision-making and action execution cycle.
 	
 	\subsection{Predator Types}
 	
-	Each Predator $i$ is defined by a tuple of a fixed type vector $t_{i}$ that compromises its characteristics in a hunt scenario and by its Food stockpile $F_{i}$ that acts as an energy reserve. Besides that, they are identical in how they move or how they interact with other agents. At every simulated episode setup, each predator agent is assigned a specific type. This is not random but hard-coded so that each simulation episode loop has consistent predator types for cross-reference. Then, depending on this type, the rest of the parameters are assigned automatically:
+	Each Predator $i$ is defined by a tuple of a fixed type vector $t_{i}$ that defines its characteristics in a hunt scenario and by its Food stockpile $F_{i}$ that acts as an energy reserve. Besides that, they are identical in how they move or how they interact with other agents. At every simulated episode setup, each predator agent is assigned a specific type. This is not random but hard-coded so that each simulation episode loop has consistent predator types for cross-reference. Then, depending on this type, the rest of the parameters are assigned automatically:
 	
 	\[{Predator}_i = \langle t_i, F_{i} \rangle\]
 	\[t_i = [Type_{i}, M_{i}, D_{base,i} , C_{hunt,i}] \] \\
 	
 	\begin{itemize}
-		\item The "Baseline" represents a default type agent with basic amounts of merit, baseline demand and hunting cost. Every type's parameters are adjusted relative to this type.
+		\item The ``Baseline" represents a default type agent with basic amounts of merit, baseline demand and hunting cost. Every type's parameters are adjusted relative to this type.
 		
-		\item The "Specialist" represents a knowledgeable high-skill agent, with the highest merit and hunting cost out of all types, with slightly increased baseline demand.
+		\item The ``Specialist" represents a knowledgeable high-skill agent, with the highest merit and hunting cost out of all types, with slightly increased baseline demand.
 		
-		\item The "Freeloader" represents a low effort but high expectations agent, with the highest baseline demand out of all types, but with low merit and hunting effort. 
+		\item The ``Freeloader" represents a low effort but high expectations agent, with the highest baseline demand out of all types, but with low merit and hunting effort. 
 		
-		\item The "Newbie" represents an inexperienced agent, with the lowest merit, baseline demand and hunting cost, being a type that offers no significant advantage but also not demanding a lot. \\  
+		\item The ``Newbie" represents an inexperienced agent, with the lowest merit, baseline demand and hunting cost, being a type that offers no significant advantage but also not demanding a lot. \\  
 	\end{itemize}
 	
 	\begin{table}[H]
@@ -353,10 +353,10 @@
 			\hline
 			$Type_{i}$ & $M_{i}$ & $D_{base,i}$ & $C_{hunt,i}$ \\
 			\hline
-			"Baseline" & 1.5 & 0.15 & 5.0 \\
-			"Specialist" & 3.0 & 0.25 & 15.0 \\
-			"Freeloader" & 0.8 & 0.4 & 3.0 \\
-			"Newbie" & 0.5 & 0.05 & 1.5 \\
+			``Baseline" & 1.5 & 0.15 & 5.0 \\
+			``Specialist" & 3.0 & 0.25 & 15.0 \\
+			``Freeloader" & 0.8 & 0.4 & 3.0 \\
+			``Newbie" & 0.5 & 0.05 & 1.5 \\
 			\hline
 		\end{tabular}
 		\caption{Predator Agent Types and Parameters}
@@ -378,7 +378,7 @@
 	
 	It represents the energy reserves of the predator. Successfully capturing prey rewards replenishes it while actions depletes it. If by any chance the stockpile reaches 0, the predators dies and cannot act anymore. The food stockpile provides the a dynamic factor to the environment that plays a crucial role in how predators decide and act. \\
 	
-	To evaluate the efficiency of coalition formation in a heterogeneous environment, we implement a Capacity-Constraint Agent Architecture. Each predator's parameters lie within a bounded constant $K$, preventing the emergence of "super predators", forcing the system to rely on the distribution tactics to incentivise cooperation. Formally, this architecture is based in Probabilistic Resource Bounded Alternating time Temporal Logic (PRB-ATL) \cite{Nguyen2023}. In this framework, the success of an agent is not merely a matter of strategy, but is also strictly connected to its resource budget $b$ (represented here by $K$). By bounding K, we ensure that certain high utility states are off-limits for a single predator (solo hunting Mammoth), while remaining viable for a coalition. \\
+	To evaluate the efficiency of coalition formation in a heterogeneous environment, we implement a Capacity-Constraint Agent Architecture. Each predator's parameters lie within a bounded constant $K$, preventing the emergence of ``super predators", forcing the system to rely on the distribution tactics to incentivise cooperation. Formally, this architecture is based in Probabilistic Resource Bounded Alternating time Temporal Logic (PRB-ATL) \cite{Nguyen2023}. In this framework, the success of an agent is not merely a matter of strategy, but is also strictly connected to its resource budget $b$ (represented here by $K$). By bounding K, we ensure that certain high utility states are off-limits for a single predator (solo hunting Mammoth), while remaining viable for a coalition. \\
 	
 	\subsection{Predator's Action Cycle}
 	
@@ -397,7 +397,7 @@
 	
 	\textbf{Solo and Coalition Hunt} \\
 	
-	From now on, we define "capture" as a successful hunting attempt. For a hunting action, the probability of capturing prey $a$, for a single predator $i$ or for a coalition $C$ of predators $j$, is defined as: \\ 
+	From now on, we define ``capture" as a successful hunting attempt. For a hunting action, the probability of capturing prey $a$, for a single predator $i$ or for a coalition $C$ of predators $j$, is defined as: \\ 
 	
 	\begin{equation} \label{eq:p_capture}
 		P_{capture}(C, a) = 1 - (1 - P_{solo}(a))^{E_{C} \cdot β_{C}}
@@ -415,7 +415,7 @@
 		\end{cases}
 	\end{equation}
 	
-	: \\
+
 	\begin{equation}
 		β_{C} =
 		\begin{cases}
@@ -556,7 +556,7 @@
 	
 	\textbf{The Execution Phase} \\
 	
-	Once every predator passes through the decision phase, each one acts according to their decision state representation. Moving predators travel to the specified hex coordinates deemed most valuable. Hunting predators either hunt their target prey immediately or they pass through the coalition negotiation process first. This deems who of the potential partners actually form a coalition with the active predator and hunt the prey together. The formation framework is further explained in Section 3.4. Hunting is probabilistic, and the predator is rewarded its actual utility if the hunt is successful, or it is penalized with his hunting effort.
+	Once every predator passes through the decision phase, each one acts according to their decision state representation. Moving predators travel to the specified hex coordinates deemed most valuable. Hunting predators either hunt their target prey immediately or they pass through the coalition negotiation process first. This deems who of the potential partners actually form a coalition with the active predator and hunt the prey together. The formation framework is further explained in Section 3.4. Hunting is probabilistic, and the predator is rewarded its actual utility if the hunt is successful, or it is penalized with its hunting effort.
 	
 	\begin{figure}[H]
 		\centering
@@ -605,7 +605,7 @@
 			}
 			
 			\If{no partners accepted}{
-				assign "Solo Hunt" to initiator action state\;
+				assign ``Solo Hunt" to initiator action state\;
 				update initiator decision state with new solo probability $P_{capture, i}$ and reward share $x_i$ = 1.0\;
 				\Return\;
 			}
@@ -615,7 +615,7 @@
 		}
 		set stable coalition C' = [initiator, current partners]\;
 		\For{each predator $j'$ in stable coalition C'}{
-			assign "Coalition Hunt" to predator's action state\;
+			assign ``Coalition Hunt" to predator's action state\;
 			assign calculated reward share $x_{j'}$ and group probability $P_{capture,C'}$  to predator $j'$\;
 			mark predator as acted\;
 			update predator's  decision state;
@@ -654,7 +654,7 @@
 	
 	\subsection{Proposal Acceptance Criteria}
 	
-	In order to understand how predators evaluate a coalition proposal, first we need to introduce the Effective Demand Factor $D_{eff,i}$. Is is the current, non-negotiable, threshold percentage of the reward that the predator must be offered to participate in this coalition hunt. It is driven by the predator's baseline demand, amplified by a factor relative to its remaining food stockpile and hunting cost. It represents his actual desperation for gain relative to the imminent hunting action and his current food stockpile: \\
+	In order to understand how predators evaluate a coalition proposal, first we need to introduce the Effective Demand Factor $D_{eff,i}$. Is is the current, non-negotiable, threshold percentage of the reward that the predator must be offered to participate in this coalition hunt. It is driven by the predator's baseline demand, amplified by a factor relative to its remaining food stockpile and hunting cost. It represents its actual desperation for gain relative to the imminent hunting action and its current food stockpile: \\
 	
 	\begin{equation} \label{eq:effective_demand_factor}
 		D_{eff,i}(F_{i}) = D_{base,i} \cdot [1 + e^{-F_{i} / C_{hunt,i}}] \\
@@ -662,7 +662,7 @@
 	
 	\vspace{1em}
 	
-	It models roughly how a predator's internal state dynamically changes the values of accepted rewards \cite{Keramati2014}. Predators are not just utility-maximizing immortal agents, but life-like entities that need constant resources (food stockpile) to be operational. Moving forward, each potential partner $j$ in a coalition negotiation goes through two distinct evaluations: the Bargaining and Utility checks respectively. The bargaining check refers to whether the proposed share for that partner is greater than its effective demand factor, translating to "does this hunt exceeds my dynamic expectations of what I think I deserve?":
+	It models roughly how a predator's internal state dynamically changes the values of accepted rewards \cite{Keramati2014}. Predators are not just utility-maximizing immortal agents, but life-like entities that need constant resources (food stockpile) to be operational. Moving forward, each potential partner $j$ in a coalition negotiation goes through two distinct evaluations: the Bargaining and Utility checks respectively. The bargaining check refers to whether the proposed share for that partner is greater than its effective demand factor, translating to ``does this hunt exceeds my dynamic expectations of what I think I deserve?":
 	
 	\begin{equation}\label{eq:bargaining_check}
 		x_{prop,j} \geq D_{eff,j}
@@ -670,7 +670,7 @@
 	
 	\vspace{1em}
 
-	The utility check refers to whether the expected utility for this coalition hunt with this proposed share is greater than the supposed expected utility if that predator was hunting solo, translating to "Is this coalition hunt more beneficial for me than hunting solo?": 
+	The utility check refers to whether the expected utility for this coalition hunt with this proposed share is greater than the supposed expected utility if that predator was hunting solo, translating to ``Is this coalition hunt more beneficial for me than hunting solo?": 
 	
 	\begin{equation} \label{eq:utility_check}
 		E[U_{group}] \geq E[U_{solo}]
@@ -709,7 +709,7 @@
 
 	\subsection{Homogeneous Predators, Normal Synergy}
 	
-	In this experiment, we setup the most basic form of the simulation that consists of 10 "Baseline" predators, with a synergy factor of $β = 1$. Since every predator's type vector is identical, this experiment acts as a control condition, isolating the effect of the distribution tactic itself from any effect of population heterogeneity. \\
+	In this experiment, we setup the most basic form of the simulation that consists of 10 ``Baseline" predators, with a synergy factor of $β = 1$. Since every predator's type vector is identical, this experiment acts as a control condition, isolating the effect of the distribution tactic itself from any effect of population heterogeneity. \\
 	
 	As expected, solo hunt frequency is stable across all four tactics (123.2 - 124), with a minimal increase in the Asymmetric scenario. However, since every Baseline predator has the same parameters and rational thresholds, the Altruistic, Egalitarian and Meritocratic tactics prove to be symmetrical by producing numerically identical average coalition hunt frequency (24.64) as a direct mathematical consequence of the split reward functions. The only tactic that shows a real behavioral difference is the Asymmetric, bringing forth fewer average coalition hunts (18.71) and a visible utility gap between initiator (340.73) and partner (290.44) roles.
 	
@@ -771,7 +771,7 @@
 
 	\textbf{Freeloader Predators} \\
 	
-	Freeloader predators show the clearest divergence between individual and cooperative viability. Their low merit is shown in both their solo hunt frequency (135–143) and their solo utility gain (~2070–2175), while their low hunting cost keeps the bar for a profitable coalition low. This combination explains why Freeloaders are the most responsive of any type to the Meritocratic tactic (38.19 coalition hunts, nearly double Baseline's), which at first looks paradoxical for a low merit predator under contribution-based splitting. The resolution lies in the capture probability function which scales with the coalition's combined effectiveness, so a Freeloader riding alongside its potential high merit partners,  experiences a large jump in success probability even for a small contribution weighted share. Furthermore, since its hunting cost is low, even a modest expected payoff passes the utility check. This is a more accurate reading of "freeloading" than passive exploitation. It is an active, rational response from a type with low cost of participation (low hunting cost), combined with someone else doing the heavy lifting.
+	Freeloader predators show the clearest divergence between individual and cooperative viability. Their low merit is shown in both their solo hunt frequency (135–143) and their solo utility gain (~2070–2175), while their low hunting cost keeps the bar for a profitable coalition low. This combination explains why Freeloaders are the most responsive of any type to the Meritocratic tactic (38.19 coalition hunts, nearly double Baseline's), which at first looks paradoxical for a low merit predator under contribution-based splitting. The resolution lies in the capture probability function which scales with the coalition's combined effectiveness, so a Freeloader riding alongside its potential high merit partners,  experiences a large jump in success probability even for a small contribution weighted share. Furthermore, since its hunting cost is low, even a modest expected payoff passes the utility check. This is a more accurate reading of ``freeloading" than passive exploitation. It is an active, rational response from a type with low cost of participation (low hunting cost), combined with someone else doing the heavy lifting.
 
 	\begin{figure}[H]
 		\centering
@@ -973,7 +973,7 @@
 
 	The community’s economy has no counterpart in the simulation environment, so we define it explicitly here. Since the player works for the good of the group, they indulge in the utilitarian view of welfare in Section 2.4 and try to maximize utility gains from their autonomous predators. In order to give an extra realistic incentive than simply accumulating raw numbers, we tie the communal food supply to the growth and maintenance of an abstract humanoid population. \\
 
-	From now on, we define that population's numbers as "Pops". Existing Pops require a food upkeep $U(P)$ to remain in the community \footnote{The Upkeep rate is adjustable in the Game Settings}. New Pops grow on the foundation that the community has enough of a food surplus to sustain them. Surplus $S(P)$ is the current food supply after we subtract the day's upkeep from the day's food income: \\
+	From now on, we define that population's numbers as ``Pops". Existing Pops require a food upkeep $U(P)$ to remain in the community \footnote{The Upkeep rate is adjustable in the Game Settings}. New Pops grow on the foundation that the community has enough of a food surplus to sustain them. Surplus $S(P)$ is the current food supply after we subtract the day's upkeep from the day's food income: \\
 
 	\[ U(P) = P^{Upkeep_{rate}} \]
 
@@ -1011,13 +1011,13 @@
 		
 	Players create and send out predator hunters in the wilds. Following the environment;s principles from section 3, these Predators hunt rationally for their own benefit, either alone or in coalitions, using the same coalition formation framework. However, any excess food gained beyond their personal stockpile goes directly to the Player and the community. \\
 	
-	Every single characteristic is customizable by the Player alongside his negotiation tactic, since in this game setup they are not universal. These include: \\
+	Every single characteristic is customizable by the Player alongside its negotiation tactic, since in this game setup they are not universal. These include: \\
 	
 	\begin{itemize}
 		
 		\item \textbf{Merit (Skill):} Defines the agent's productivity and contribution to a hunt.
 		
-		\item \textbf{Demand (Greed):} Defines the agent's basic demand for a reward share, directly influencing his effective demand factor in coalition negotiations.
+		\item \textbf{Demand (Greed):} Defines the agent's basic demand for a reward share, directly influencing its effective demand factor in coalition negotiations.
 		
 		\item \textbf{Hunting Cost (Effort):} The food expenditure required for the predator to engage in a hunt.
 		
@@ -1025,7 +1025,7 @@
 		
 	\end{itemize}
 	
-	Choosing the combination of parameters incurs a food cost and is bounded at a specific budget $K$ to avoid the creation of "super predators". Players may utilize predefined archetypes or develop customized load-outs. \\
+	Choosing the combination of parameters incurs a food cost and is bounded at a specific budget $K$ to avoid the creation of ``super predators". Players may utilize predefined archetypes or develop customized load-outs. \\
 	
 	Inefficient predators can be recalled from the wilds with a minor penalty to their food stockpile. Depending on the distance $d$ from the recalled predator's hex to the Starting Hex, the refund to the player is its food stockpile, consuming what it needs to return to the starting hex: 
 	
@@ -1033,7 +1033,7 @@
 	
 	To evaluate the performance of different predator configurations and negotiation tactics, the game system provides comprehensive data tracking. A dedicated statistics interface allows the player to monitor the success rates and food yields of various predator types. \\
 	
-	These visual aids, including graphs and performance metrics, enable the player to identify which combinations of Merit, Demand, Effort and Tactic that foster the most efficient coalitions. By analyzing these results, the player can observe how the "bargaining power" of agents—derived from their procedural rules and preferences—manifests in the game's economy. \\
+	These visual aids, including graphs and performance metrics, enable the player to identify which combinations of Merit, Demand, Effort and Tactic that foster the most efficient coalitions. By analyzing these results, the player can observe how the ``bargaining power`` of agents—derived from their procedural rules and preferences—manifests in the game's economy. \\
 	
 	
 	\section{Implementation and Fidelity to the Simulation}
@@ -1149,7 +1149,7 @@
 
 	\textbf{Hex Availability and Prey Spawning} \\
 
-	To simulate stakes and spatial constraints, the game environment is also divided into a partially "unexplored", red Hex-tile grid map. Both Prey and Predators can only move to explored, green Hex-tile coordinates. The player must expend food to explore adjacent-to-explored Hexes with a gradually increasing explore cost from their food supply $S$ the further the targeted hex is from the starting Hex (0,0): \\
+	To simulate stakes and spatial constraints, the game environment is also divided into a partially ``unexplored``, red Hex-tile grid map. Both Prey and Predators can only move to explored, green Hex-tile coordinates. The player must expend food to explore adjacent-to-explored Hexes with a gradually increasing explore cost from their food supply $S$ the further the targeted hex is from the starting Hex (0,0): \\
 
 	\[ Explore(d) = EXP_{cost}*d\] \\
 	
@@ -1215,7 +1215,7 @@
 
 	Our experimental results, as presented in Chapter 4, show that the effect of a reward distribution tactic on cooperation and utility gains varies significantly based on the predator population composition and the level of their hunting synergy. Under a homogeneous population, symmetric splitting rules become mathematically indistinguishable, whereas once heterogeneity is introduced, the four tactics diverge greatly in both metrics. This indicates that the effectiveness of a reward distribution rule cannot be evaluated independently of the characteristics of the agents participating in the system. \\
 	
-	Across both heterogeneous experiments, the Meritocratic tactic produces the highest overall coalition frequency. Under normal synergy, it records an average of 171.74 coalition hunts across the four predator types, compared with 147.63 under Egalitarian, 126.86 under Asymmetric, and 126.65 under Altruistic. Under high synergy, Meritocratic again achieves the highest overall frequency, with 256.51 coalition hunts, followed by Asymmetric with 234.46, Altruistic with 202.69, and Egalitarian with 191.58. Driven by the presence of "Specialists", high-merit agents make coalitions attractive with their contribution, even for low-merit partners. However, this advantage is not entirely universal. Under high synergy, Asymmetric produces the highest coalition frequency for Freeloaders, proving the dependace of the distribution tactic's effect on unique situations and predator types. The remaining tactics illustrate different trade-offs. Egalitarian provides a uniform allocation rule that does not distinguish between agents according to merit or demand, effectively working as a more equal reward allocator, without achieving the highest cooperation or aggregate utility gains. Meanwhile, Altrusitic's low numbers prove that a principle of need-based reward allocation is not enough to incentivize neither cooperation nor social welfare. \\
+	Across both heterogeneous experiments, the Meritocratic tactic produces the highest overall coalition frequency. Under normal synergy, it records an average of 171.74 coalition hunts across the four predator types, compared with 147.63 under Egalitarian, 126.86 under Asymmetric, and 126.65 under Altruistic. Under high synergy, Meritocratic again achieves the highest overall frequency, with 256.51 coalition hunts, followed by Asymmetric with 234.46, Altruistic with 202.69, and Egalitarian with 191.58. Driven by the presence of ``Specialists``, high-merit agents make coalitions attractive with their contribution, even for low-merit partners. However, this advantage is not entirely universal. Under high synergy, Asymmetric produces the highest coalition frequency for Freeloaders, proving the dependace of the distribution tactic's effect on unique situations and predator types. The remaining tactics illustrate different trade-offs. Egalitarian provides a uniform allocation rule that does not distinguish between agents according to merit or demand, effectively working as a more equal reward allocator, without achieving the highest cooperation or aggregate utility gains. Meanwhile, Altrusitic's low numbers prove that a principle of need-based reward allocation is not enough to incentivize neither cooperation nor social welfare. \\
 
 	The results also reveal that an increase in hunting synergy affects both the frequency of cooperation and the distribution of its benefits. When the synergy factor is increased, coalition frequency rises under every tactic in the heterogeneous experiments. Nevertheless, this increase does not eliminate differences in the utility obtained by individual predator types. Under Meritocratic, Specialists continue to obtain substantially greater utility than lower-merit predators, even as coalition participation becomes more widespread. Greater synergy therefore appears to make cooperation attractive to more agents without necessarily making its rewards more evenly distributed. This distinction is important because an increase in the number of successful coalition hunts does not, by itself, establish that the resulting distribution of utility is equitable and serving the population's social welfare directly. \\
 	
@@ -1235,7 +1235,7 @@
 
 	Last but not least, the serious game currently demonstrates the core mechanics of our model, and several extensions would turn it into a complete educational tool. First, new predators' performance metrics would give the player a clear basis for recalling underperforming predators, and would feed a statistics interface that tracks the categories measured in Chapter 4, including new ones like average utility gain per day. \\
     
-    Second, we plan to add an in-game guiding voice with pop-up tutorial messages that provides strategic advice and technical orientation. It would interpret the complexities of the game environment for the player, explaining why certain coalitions fail or succeed based on the predators' characteristics. Through this interaction, the player would learn the intricacies of coalition formation among rational agents, as the tutorial emphasizes that success depends on creating incentives for cooperation, moving the community toward an "efficient equilibrium" or "full employment" state where synergy is maximized. \\
+    Second, we plan to add an in-game guiding voice with pop-up tutorial messages that provides strategic advice and technical orientation. It would interpret the complexities of the game environment for the player, explaining why certain coalitions fail or succeed based on the predators' characteristics. Through this interaction, the player would learn the intricacies of coalition formation among rational agents, as the tutorial emphasizes that success depends on creating incentives for cooperation, moving the community toward an ``efficient equilibrium`` or ``full employment`` state where synergy is maximized. \\
 
     For the long run, we plan a complete overhaul of the game’s graphics, with a consistent art style, ambient lighting, animations, dynamic predator models based on its type vector and audio feedback, that would make agent behavior easier and more organic to notice. Environmental weather effects and generative terrain generation could make the world feel more immersive as well. Finally, we plan on getting broad evaluation from real users. Their feedback would allow us to better adjust and improve the gameplay experience, like more balanced simulation configurations or new mechanics, whilst also hearing their thoughts on what they find of educational value. \\ \\ \\
 
