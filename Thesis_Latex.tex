@@ -430,7 +430,13 @@
 	
 	Calculating the expected utility for both solo and coalition hunting follow the same principle. For each prey in the same hex coordinates, the predator calculates its success probability $P_{capture,solo}$ (Eq.~\ref{eq:p_capture}) and the expected utility $E[U_{solo}]$ (Eq.~\ref{eq:exp_hunt_utility}) of capturing that prey. The highest reward yielding target gets chosen for the hunt. \\
 	
-	The difference between the hunting options lie in the other predators present. Since the coalition negotiation process lies in the execution phase, the deciding predator computes its coalition hunt expected utility by assuming all predators present are potential partners that contribute to the collective effectiveness (Eq.~\ref{eq:collective_eff}) and hunt success, taking only a specific share $x_i$ (Eq.~\ref{eq:proposed_share})  of the reward based on the active distribution tactic. If a target is chosen, the predator's decision state is informed with the action chosen, a prey target, potential partners and coalition share if necessary. \\
+	The difference between the hunting options lie in the other predators present. Since the coalition negotiation process lies in the execution phase, the deciding predator computes its coalition hunt expected utility by assuming all predators present are potential partners that contribute to the collective effectiveness (Eq.~\ref{eq:collective_eff}) and hunt success, taking only a specific share $x_i$ (Eq.~\ref{eq:proposed_share})  of the reward based on the active distribution tactic. The predators target the prey with the maximum expected solo or coalition utility gained from its hunt. More specifically, these are calculated using the probability to successfully capture the prey, multiplied by its reward, after we remove the hunting effort: \\
+	
+	\[ E[U_{group}] = P_{capture, group} \cdot (x_{prop,j} \cdot R_{a}) - C_{hunt,j} \]
+	
+	\[ E[U_{solo}] = P_{capture, solo} \cdot R_{a} - C_{hunt,j} \] \\
+	
+	If a target is chosen, the predator's decision state is informed with the action chosen, a prey target, potential partners and coalition share if necessary. \\
 	
 	\begin{algorithm}[H]
 		
@@ -459,6 +465,8 @@
 		}
 	\end{algorithm}
 	
+	\vspace{2em}
+
 	\begin{algorithm}[H]
 		
 		\caption{Expected Utility Calculation for Coalition Hunt Action}
@@ -486,7 +494,7 @@
 				set best utility =  $E[U_{solo}]$\;
 				set this as new target prey\;
 				set potential partners = predators present\;
-				set predator's share = its coalition share\;
+				set predator's share = its coalition share\footnote{The coalition shares for each predator are calculated using the reward distribution tactics as described in Section 3.4.2.}\;
 			}
 		}
 	\end{algorithm}
@@ -497,9 +505,9 @@
 
 	Resting is a reset action that has $E[U_{solo}] = 0$. Predators that have no viable options simply stay idle and wait for more favorable conditions. Movement is available only in the neighboring hexes of the predators. Since it is penalizing to their food stockpile with a global metabolic cost of $C_{move} = 5$, the expected utility of movement is always negative, resulting in constant idleness. So, there was a need for a utility calculation function that drives predators to exploration if prey was not nearby. \\
 	
-	For these reasons, we come up with a discounted, forward-looking expected utility function for movement. The predator evaluates each candidate neighboring hex not by its immediate payoff, but by the best discounted opportunity it opens up, that is the highest expected utility obtainable from any prey in the environment, weighted by how many further movement steps would be required to reach it. A prey in a distance of $d$ hexes away contributes a discounted reward of $γ^d*U_{solo}$, offset by the discounted cumulative cost of the $d$ steps needed to reach its coordinates. This allows a neighboring hex that moves the predator closer to a distant but valuable prey target to score some positive net utility, even though no capture is possible in this turn. This works as long as the discounted future reward outweighs the discounted cost of the journey. \\
+	For these reasons, we come up with a discounted, forward-looking expected utility function for movement. The predator evaluates each candidate neighboring hex not by its immediate payoff, but by the best discounted opportunity it opens up, that is the highest expected utility obtainable from any prey in the environment, weighted by how many further movement steps would be required to reach it. A prey in a distance of $d$ hexes away contributes a discounted reward of $γ^d*E[U_{solo}]$, offset by the discounted cumulative cost of the $d$ steps needed to reach its coordinates. This allows a neighboring hex that moves the predator closer to a distant but valuable prey target to score some positive net utility, even though no capture is possible in this turn. This works as long as the discounted future reward outweighs the discounted cost of the journey. \\
 	
-	This function serves two purposes. First, it gives predators a principled reason to explore rather than remain passive. Second, it biases exploration as predators select the neighboring hex that maximizes discounted proximity to the most rewarding prey currently known, producing search behavior that resembles goal-directed foraging rather than purposeless roaming. Only when no prey exists within a horizon where $γ^d*U_{solo}$ can exceed the discounted cost of reaching it does resting again becomes the dominant action, allowing predators to conserve their food reserves stockpile until conditions improve.
+	This discounted reward function $γ^d*E[U_{solo}]$ serves two purposes. First, it gives predators a principled reason to explore rather than remain passive. Second, it biases exploration as predators select the neighboring hex that maximizes discounted proximity to the most rewarding prey currently known, producing search behavior that resembles goal-directed foraging rather than purposeless roaming. Only when no prey exists within a horizon where $γ^d*E[U_{solo}]$ can exceed the discounted cost of reaching it does resting again becomes the dominant action, allowing predators to conserve their food reserves stockpile until conditions improve.
 	
 	\begin{algorithm}[H]
 		
