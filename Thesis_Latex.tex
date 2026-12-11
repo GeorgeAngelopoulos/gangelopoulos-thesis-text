@@ -243,9 +243,11 @@
 	
 	Each Prey $a$ is defined by a fixed type vector that compromises its characteristics in a hunt scenario. Besides that, they are identical in how they move or being interacted with. At every simulated episode setup, each prey agent is assigned a specific type at random. Depending on this type, the rest of the parameters are assigned automatically: \\
 	
-	\[{Prey}_a = \langle Type_a, P_{solo,a}, R_{a}, β_{α} \rangle\] \\
+	\[{Prey}_a = \langle Type_a, P_{solo,a}, R_{a}, β_{a} \rangle\] \\
 
-	Our design of prey agents takes inspiration from the ``Stag Hunt" dilemma \cite{Peysakhovich2017} and how their unique types affect a predator's ability to either cooperate with others or hunt selfishly. We also expand our prey diversity slightly to include more ways for high-risk, high-gain situations. \\
+	Our design of prey agents takes inspiration from the ``Stag Hunt" dilemma \cite{Peysakhovich2017}. DESCRIBE \\
+
+	In analogy to Stag Hunt, our prey agents' unique types affect a predator's ability to either cooperate with others or hunt selfishly. We also expand our prey diversity slightly to include more ways for high-risk, high-gain situations. \\
 	
 	\begin{itemize}
 		\item The ``Hare" represents the smallest and safest hunting option with high success chance and low reward, with a baseline synergy factor.
@@ -254,24 +256,26 @@
 		
 		\item The ``Mammoth" represents the largest and most difficult hunting option with the lowest success chance and highest reward possible, with the largest synergy factor available. \\
 	\end{itemize}
+
+	Table 3.1 below lists the potential types $Type_a$, along with the following type-dependent parameters: prey's baseline capture probability $P_{solo,a}$, prey's total reward $R_a$ given after a successful hunt, and the prey's synergy factor $β_a$ that is the total factor multiplier if being hunted by a coalition group. We describe these parameters in detail immediately below.
 	
 	\begin{table}[H]
 		\centering
-		\begin{tabular}{|c|c|c|c|}
+		\begin{tabular}{|c|c|c|c|c|}
 			\hline
-			$Type_{a}$ & $P_{solo,a}$ & $R_{a}$ & $β_{α}$ \\
+			$Type_{a}$ & $P_{solo,a}$ & $R_{a}$ & $β_a$ & $RAP_a$ \\
 			\hline
-			``Hare" & 0.7 & 20 & $β$\\
-			``Stag" & 0.4 & 55 & $1.5β$\\
-			``Mammoth" & 0.1 & 160 & $2.5β$ \\
+			``Hare" & 0.7 & 20 & $β$ & 9 \\
+			``Stag" & 0.4 & 55 & $1.5β$ & 17 \\
+			``Mammoth" & 0.1 & 160 & $2.5β$ & 11 \\
 			\hline
 		\end{tabular}
-		\caption{Prey Agent Types and Parameters}
+		\caption{Prey Agent Types, Parameters and Risk-Adjusted Payoff meter.}
 	\end{table}
 	
 	\textbf{Solo Probability $P_{solo,a}$ and Total Reward $R_{a}$} \\
 	
-	They represent the baseline success chance of that prey type's hunt, regardless of participating predators and the total utility gain for said successful hunt respectively. We mathematically justify these by using proportional scaling based on the inherent difficulty of the prey, and a stable risk-adjusted payoff, ensuring the system's Learnability and Factoredness. \cite{Agogino2008} \\
+	Solo Probability $P_{solo,a}$ represents the baseline success chance of that prey type's hunt, without any predator influencing it and $R_{a}$ represents the total utility gain for said successful hunt respectively. We mathematically justify both of these by using \textit{proportional scaling} based on the inherent difficulty of the prey, and a stable \textit{risk-adjusted payoff}, ensuring the system's Learnability and Factoredness \cite{Agogino2008} that we explain in detail below. \\
 	
 	\textbf{Proportional Scaling:} We introduce a difficulty factor $D_{f}$ that scales the reward of each prey type by the ratio between the Hare's solo capture probability and that of the prey. The final reward assigned to the prey is then computed by scaling the Hare reward: \\
 	
@@ -279,23 +283,27 @@
 	
 	\[ R_{prey} = (1 + D_{f,prey}) \cdot R_{Hare} \] \\
 	
-	This formulation ensures that more difficult prey types yield proportionally higher rewards. In terms of multiagent reward design, this scaling maintains a high signal-to-noise ratio for difficult hunts, also known as Learnability. \cite{Agogino2008} Since capturing a Mammoth is a low probability event ($P_{solo} = 0.1$), the reward magnitude must be high enough for the ``signal" of success to be noticeable against the frequent ``noise" of failed attempts. \\
+	This formulation ensures that more difficult prey types yield proportionally higher rewards. In terms of multiagent reward design, this scaling maintains a high signal-to-noise ratio for difficult hunts, also known as Learnability. \cite{Agogino2008} Since capturing a Mammoth is a low probability event ($P_{solo, mammoth} = 0.1$), the reward magnitude must be high enough for the ``signal" of success to be noticeable against the frequent ``noise" of failed attempts. \\
 	
 	\textbf{Risk-Adjusted Payoff (RAP):} Rewards are set to maintain an increasing risk-adjusted payoff, ensuring rational predators always prefer larger prey if the risk is managed. Assuming a fixed hunting cost of $C_{hunt} = 5$: \\
 	
-	\[ R_{Hare} = 20,  RAP = 0.7 \cdot 20 - 5 = 9  \\ \]	
-	\[ R_{Stag} = 55,  RAP = 0.4 \cdot 55 - 5 = 17  \\ \]	
-	\[ R_{Mammoth} = 160,  RAP = 0.1 \cdot 160 - 5 = 11 \] \\
+	\[RAP_a = P_{solo, a} \cdot R_a - C_{hunt} \\\]
+
+	where, 
+
+	\[ R_{Hare} = 20,  RAP_{Hare} = 0.7 \cdot 20 - 5 = 9  \\ \]	
+	\[ R_{Stag} = 55,  RAP_{Stag} = 0.4 \cdot 55 - 5 = 17  \\ \]	
+	\[ R_{Mammoth} = 160,  RAP_{Mammoth} = 0.1 \cdot 160 - 5 = 11 \] \\
 	
-	This structure ensures the system's Factoredness \cite{Agogino2008}, meaning each predator's local reward is aligned with the global system objective, in this case being the maximum utility gained solo or under cooperation. It is important to note that the Stag offers the highest solo RAP, creating a rational trade off between the ``Hare" (safest option) and the highest solo return of the ``Mammoth" (riskiest option). \\
+	This structure ensures the system's Factoredness \cite{Agogino2008}, with Factoredness meaning that each agent's local objective, being rational and maximing its own utility, is aligned with the system's global objective. In our case, the system's global objective is maximizing social welfare under cooperation using coalitions. It is important to note that the Stag offers the highest solo RAP, creating a rational trade off between the ``Hare" (safest option) and the highest solo return of the ``Mammoth" (riskiest option). \\
 	
 	As identified in multiagent coordination research, this prevents ``anti-factored" behavior where predators might otherwise fail to coordinate on better outcomes for the group because  local incentives are not properly calibrated. Hunting the ``Mammoth" solo is highly discouraged to maintain the necessity of cooperation. \\
 	
-	\textbf{Synergy Factor $β_{α}$} \\
+	\textbf{Synergy Factor $β_a$} \\
 	
-	It activates when predators hunt in a coalition, mimicking the natural cooperative synergy of animal groups. Without a synergy multiplier, predators fall into a Coordination Deadlock.\footnote{ A Coordination Deadlock is a state where agents, following their own utility-maximizing rationale, fail to reach a cooperative outcome that would be better for everyone.} Resolving this problem requires a non-linear connection between the effectiveness of predators and their numbers.\cite{TeixeiraAlves2017} \\
+	Synergy Factor $β_a$ activates when predators hunt in a coalition, mimicking the natural cooperative synergy of animal groups. Without a synergy multiplier, predators fall into a Coordination Deadlock.\footnote{ A Coordination Deadlock is a state where agents, following their own utility-maximizing rationale, fail to reach a cooperative outcome that would be better for everyone.} Resolving this problem requires a non-linear connection between the effectiveness of predators and their numbers.\cite{TeixeiraAlves2017} \\
 	
-	In our simple predator-prey model, we define the global synergy factor $β$ as the cooperative bonus that amplifies the chances of capturing a prey by a coalition. Naturally, because the necessity of cooperation is prey-dependent—being negligible for small prey but mandatory for larger targets—we assign these unique $β_{a}$ values to different prey types to reflect the varying cooperation requirements of the environment.
+	In our simple predator-prey model, we define the global synergy factor $β$\footnote{ The baseline synergy value $β$ is shared between prey types and is adjustable for the experiments' needs. Normal Synergy is $β = 1$ and High Synergy is $β = 2$}  as the cooperative bonus that amplifies the chances of capturing a prey by a coalition. Naturally, because the necessity of cooperation is prey-dependent—being negligible for small prey but mandatory for larger targets—we assign these unique $β_{a}$ values to different prey types to reflect the varying cooperation requirements of the environment.
 	
 	\subsection{Prey Action Cycle}
 	
