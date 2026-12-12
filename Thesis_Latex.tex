@@ -245,7 +245,23 @@
 	
 	\[{Prey}_a = \langle Type_a, P_{solo,a}, R_{a}, β_{a} \rangle\] \\
 
-	Our design of prey agents takes inspiration from the ``Stag Hunt" dilemma \cite{Peysakhovich2017}. DESCRIBE Here \\
+	Our design of prey agents takes inspiration from the ``Stag Hunt" dilemma \cite{Peysakhovich2017}, a classic game that captures the tension between safe individual gain and risky cooperation. In its simplest form, two hunters independently choose between hunting a stag, which requires both of them to succeed, or hunting a hare, which each of them can catch alone. Table~\ref{tab:staghunt} shows the payoff matrix of this game, with $a > b > 0$. \\
+
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{|c|c|c|}
+			\hline
+			& \textbf{Stag} & \textbf{Hare} \\ 
+			\hline
+			\textbf{Stag} & $(a,\, a)$ & $(0,\, b)$ \\ 
+			\textbf{Hare} & $(b,\, 0)$ & $(b,\, b)$ \\
+			\hline
+		\end{tabular}
+		\caption{Payoff matrix of the Stag Hunt game. Each cell shows the payoffs of the row and column hunter respectively.}
+		\label{tab:staghunt}
+	\end{table}
+
+	If both hunters go for the stag, each receives $a$. A hunter who goes for the stag alone receives nothing, while one who goes for the hare receives $b$ regardless of what the other does. The game therefore has two pure Nash equilibria: (Stag, Stag), which gives the highest payoff for both and is thus payoff-dominant, and (Hare, Hare), which is safer, since it guarantees $b$ even if the other hunter does not cooperate, and is thus risk-dominant. Cooperation pays more, but only if each hunter trusts the other to cooperate as well. \\
 
 	In analogy to Stag Hunt, our prey agents' unique types affect a predator's ability to either cooperate with others or hunt selfishly. We also expand our prey diversity slightly to include more ways for high-risk, high-gain situations. \\
 	
@@ -257,7 +273,7 @@
 		\item The ``Mammoth" represents the largest and most difficult hunting option with the lowest success chance and highest reward possible, with the largest synergy factor available. \\
 	\end{itemize}
 
-	Table 3.1 below lists the potential types $Type_a$, along with the following type-dependent parameters: prey's baseline capture probability $P_{solo,a}$, prey's total reward $R_a$ given after a successful hunt, and the prey's synergy factor $β_a$ that is the total factor multiplier if being hunted by a coalition group. We describe these parameters in detail immediately below.
+	Table~\ref{tab:preyAgents} below lists the potential types $Type_a$, along with the following type-dependent parameters: prey's baseline capture probability $P_{solo,a}$, prey's total reward $R_a$ given after a successful hunt, and the prey's synergy factor $β_a$ that is the total factor multiplier if being hunted by a coalition group. We describe these parameters in detail immediately below.
 	
 	\begin{table}[H]
 		\centering
@@ -271,6 +287,7 @@
 			\hline
 		\end{tabular}
 		\caption{Prey Agent Types, Parameters and Risk-Adjusted Payoff meter.}
+		\label{tab:preyAgents}
 	\end{table}
 	
 	\textbf{Solo Probability $P_{solo,a}$ and Total Reward $R_{a}$} \\
