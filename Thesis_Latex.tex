@@ -1050,24 +1050,30 @@
 
 	\section{Predator Management}
 		
-	Players create and send out predator hunters in the wilds. Following the environment;s principles from section 3, these Predators hunt rationally for their own benefit, either alone or in coalitions, using the same coalition formation framework. However, any excess food gained beyond their personal stockpile goes directly to the Player and the community. \\
+	Players create and send out predator hunters in the wilds. They are represented as humanoid figures in the game map, colored according to their distribution tactic of choice \footnote{These colors are drawn from the graphs of Chapter 4. Red is for Altruistic, Yellow for Asymmetric, Green for Egalitarian and Blue for Meritocratic.}. Following the environment's principles from section 3, these Predators hunt rationally for their own benefit, either alone or in coalitions, using the same coalition formation framework. However, any excess food gained beyond their personal stockpile goes directly to the Player and the community. \\
 	
-	Every single characteristic is customizable by the Player alongside its negotiation tactic, since in this game setup they are not universal. These include: \\
+	SCREENSHOT OF PREDATOR APPEARANCE -----------------\\
+
+	Every single characteristic is customizable by the Player alongside its negotiation tactic, since in this game setup they are not globally initiated. Each one is directly linked to its counterpart in the simulation environment of Chapter 3. These include: \\
+		
+		\begin{itemize}
+
+			\item \textbf{Type (Name):} This is a cosmetic choice with no gameplay value for better categorization of the player's predators.
+			
+			\item \textbf{Merit (Skill):} This defines the agent's productivity and contribution to a hunt.
+			
+			\item \textbf{Demand (Greed):} This defines the agent's basic demand for a reward share, directly influencing its effective demand factor in coalition negotiations.
+			
+			\item \textbf{Hunting Cost (Effort):} The food expenditure required for the predator to engage in a hunt.
+			
+			\item \textbf{Tactic (Negotiation):} The distribution tactic the predator uses to propose reward shares for a potential coalition. \\
+			
+		\end{itemize}
+		
+	Furthermore, in order to avoid the creation of ``super predators", its type vector parameters are also bounded by a specific budget $K$ of points. These points are either spent to increase the predators merit or returned to increase the demand or hunting effort in specific increments \footnote{ The merit adjust increment is +/- 0.5 while the demand increment is +/- 0.1 and the hunting cost is +/- 5 food.}. Predator creation is only allowed once the point balance pool is non-negative, giving players a strategic choice in what predators to create and deploy. Choosing the combination of parameters incurs a base food cost $Cost_{creation} = 100$ to prevent predator inflation. Players may utilize predefined archetypes from our experimental stage in Chapter 4 or develop their own customized load-outs. \\
 	
-	\begin{itemize}
-		
-		\item \textbf{Merit (Skill):} Defines the agent's productivity and contribution to a hunt.
-		
-		\item \textbf{Demand (Greed):} Defines the agent's basic demand for a reward share, directly influencing its effective demand factor in coalition negotiations.
-		
-		\item \textbf{Hunting Cost (Effort):} The food expenditure required for the predator to engage in a hunt.
-		
-		\item \textbf{Tactic (Negotiation):} The distribution tactic the predator uses to propose reward shares for a potential coalition. \\
-		
-	\end{itemize}
-	
-	Choosing the combination of parameters incurs a food cost and is bounded at a specific budget $K$ to avoid the creation of ``super predators". Players may utilize predefined archetypes or develop customized load-outs. \\
-	
+	SCREENSHOT OF PREDATOR MENU HERE -----------------\\
+
 	Inefficient predators can be recalled from the wilds with a minor penalty to their food stockpile. Depending on the distance $d$ from the recalled predator's hex to the Starting Hex, the refund to the player is its food stockpile, consuming what it needs to return to the starting hex: 
 	
 	\[ Refund(Recall) = F_{predator,i} - d * C_{move,i} \] \\
